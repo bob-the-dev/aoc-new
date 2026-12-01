@@ -1,0 +1,5 @@
+node_modules/
+.env
+# Advent of Code asks that puzzle inputs are not shared publicly
+src/*/*/input.txt
+.output/

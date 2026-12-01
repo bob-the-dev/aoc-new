@@ -1,0 +1,28 @@
+{
+  "name": "advent-of-code",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "test": "node src/cli.ts --test",
+    "start": "node src/cli.ts --real",
+    "solve": "node src/cli.ts --real",
+    "new": "node src/scaffold.ts",
+    "login": "node src/session.ts",
+    "logout": "node src/session.ts --logout",
+    "aoc": "node src/cli.ts",
+    "typecheck": "node scripts/typecheck.cjs"
+  },
+  "dependencies": {
+    "canvas": "^3.2.0",
+    "gif-encoder-2": "^1.0.5",
+    "three": "^0.181.2",
+    "z3-solver": "^4.15.4"
+  },
+  "devDependencies": {
+    "@types/three": "^0.181.0",
+    "@types/node": "^24.13.2"
+  }
+}
