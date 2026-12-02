@@ -2,12 +2,12 @@ import { lines } from "../../helpers/index.ts";
 
 export const parse = (input: string) => lines(input);
 
-const distanceMap = new Map<[string, string], number>();
+export const distanceMap = new Map<string, number>();
 
-const getDistance = (from: string, to: string) => {
-  if (distanceMap.has([from, to])) {
+export const getDistance = (from: string, to: string) => {
+  if (distanceMap.has([from, to].toString())) {
     console.log("cache hit", from, to);
-    return distanceMap.get([from, to])!;
+    return distanceMap.get([from, to].toString())!;
   }
   let testString = "roygbvroygbv";
   let one = testString.indexOf(from);
@@ -17,12 +17,12 @@ const getDistance = (from: string, to: string) => {
   if (dist === 0) {
     dist = 6;
   }
-  distanceMap.set([from, to], dist);
+  distanceMap.set([from, to].toString(), dist);
   console.log("cache miss", from, to, one, two, dist);
   return dist;
 };
 
-const travelWithProgram = (programInput: string) => {
+export const travelWithProgram = (programInput: string) => {
   let program = programInput;
 
   console.log("program", program);
