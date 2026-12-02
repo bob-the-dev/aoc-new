@@ -42,8 +42,7 @@ export const travelWithProgram = (programInput: string) => {
 export const solution = (input: string) => {
   const data = parse(input);
 
-  let traveled = 0;
-  traveled = travelWithProgram(data[0]);
+  let traveled = travelWithProgram(data[0]);
   console.log(traveled);
 
   console.log(travelWithProgram("roygbv"));
