@@ -18,7 +18,7 @@ export const solution = (input: string) => {
 
   let traveled = 0;
   traveled = travelWithProgram(orderColorsByDistance(data[0]));
-
+  console.log(traveled);
   console.log(travelWithProgram(orderColorsByDistance("vrvbvg")));
   console.log(travelWithProgram(orderColorsByDistance("groovyyoyo")));
   console.log(travelWithProgram(orderColorsByDistance("roygbvroygbvroygbv")));

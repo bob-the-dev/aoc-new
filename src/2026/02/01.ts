@@ -6,7 +6,6 @@ export const distanceMap = new Map<string, number>();
 
 export const getDistance = (from: string, to: string) => {
   if (distanceMap.has([from, to].toString())) {
-    console.log("cache hit", from, to);
     return distanceMap.get([from, to].toString())!;
   }
   let testString = "roygbvroygbv";
@@ -18,7 +17,6 @@ export const getDistance = (from: string, to: string) => {
     dist = 6;
   }
   distanceMap.set([from, to].toString(), dist);
-  console.log("cache miss", from, to, one, two, dist);
   return dist;
 };
 
@@ -46,6 +44,7 @@ export const solution = (input: string) => {
 
   let traveled = 0;
   traveled = travelWithProgram(data[0]);
+  console.log(traveled);
 
   console.log(travelWithProgram("roygbv"));
   console.log(travelWithProgram("vbgyor"));
