@@ -8,7 +8,7 @@ export const getDistance = (from: string, to: string) => {
   if (distanceMap.has([from, to].toString())) {
     return distanceMap.get([from, to].toString())!;
   }
-  let testString = "roygbvroygbv";
+  let testString = "roygbv";
   let one = testString.indexOf(from);
   let two = testString.indexOf(to);
 
