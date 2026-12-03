@@ -32,7 +32,12 @@ export const solution = (input: string) => {
 `,
   'test1.txt': () => '',
   'test2.txt': () => '',
-  'expected.txt': () => '\n\n',
+  'test_multiple_1.txt': () => '',
+  'test_multiple_2.txt': () => '',
+  'expected_1.txt': () => '',
+  'expected_2.txt': () => '',
+  'expected_multiple_1.txt': () => '',
+  'expected_multiple_2.txt': () => '',
   'input.txt': async () => (await fetchInput(puzzle)) ?? '',
 };
 
@@ -51,5 +56,7 @@ for (const [name, content] of Object.entries(files)) {
 console.log(`
 ${puzzle.year} day ${puzzle.day} ready. Next:
   - paste the example into test1.txt (and test2.txt if part 2 uses a different one)
-  - put the expected answers on line 1 / line 2 of expected.txt
+  - put the expected answers into expected_1.txt and expected_2.txt
+  - if a part has several examples, put them in test_multiple_N.txt (separated by blank lines)
+    and their answers, one per line, in expected_multiple_N.txt
   - npm test ${puzzle.year} ${puzzle.day}`);

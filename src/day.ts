@@ -34,6 +34,10 @@ function aocNow() {
 export interface Target {
   puzzle: Puzzle;
   part?: 1 | 2;
+  /** 1-based index of a single multi-case test to run. */
+  case?: number;
+  /** Silence console output from solutions while they run. */
+  quiet?: boolean;
 }
 
 /**
@@ -41,6 +45,8 @@ export interface Target {
  *   - a number >= 2015      -> year (default: current year)
  *   - first number 1-25     -> day  (default: today, during December)
  *   - next number 1-2       -> part (default: both); `p2` / `part2` also work
+ *   - `c3` / `case3`        -> run only test case 3 of a multi-case test
+ *   - `quiet` / `q`         -> silence console output from solutions
  *   - `day3` is accepted as a day
  */
 export function resolveTarget(args: string[]): Target {
@@ -48,12 +54,19 @@ export function resolveTarget(args: string[]): Target {
   let year: number | undefined;
   let day: number | undefined;
   let part: 1 | 2 | undefined;
+  let caseNo: number | undefined;
+  let quiet = false;
 
   for (const arg of args) {
     const partMatch = arg.match(/^p(?:art)?([12])$/i);
+    const caseMatch = arg.match(/^c(?:ase)?(\d+)$/i);
     const n = Number(arg.replace(/^day/i, ''));
     if (partMatch) part = Number(partMatch[1]) as 1 | 2;
-    else if (!Number.isInteger(n)) throw new Error(`Unknown argument "${arg}".`);
+    else if (/^(?:q|quiet)$/i.test(arg)) quiet = true;
+    else if (caseMatch) {
+      caseNo = Number(caseMatch[1]);
+      if (caseNo < 1) throw new Error(`Invalid case "${arg}". Case numbers start at 1.`);
+    } else if (!Number.isInteger(n)) throw new Error(`Unknown argument "${arg}".`);
     else if (n >= 2015 && year === undefined) year = n;
     else if (day === undefined && n >= 1 && n <= 25) day = n;
     else if (day !== undefined && part === undefined && (n === 1 || n === 2)) part = n;
@@ -66,7 +79,7 @@ export function resolveTarget(args: string[]): Target {
     }
     day = now.day;
   }
-  return { puzzle: { year: year ?? now.year, day }, part };
+  return { puzzle: { year: year ?? now.year, day }, part, case: caseNo, quiet };
 }
 
 export const dayExists = (puzzle: Puzzle) => existsSync(partFile(puzzle, 1));
