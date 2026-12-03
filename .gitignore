@@ -5,4 +5,6 @@ src/*/*/input.txt
 src/*/*/squares.json
 src/*/*/squares.html
 src/*/*/squares.webm
+src/*/*/squares.gif
+src/*/*/squares.mp4
 .output/
