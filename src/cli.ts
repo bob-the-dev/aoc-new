@@ -80,6 +80,44 @@ function testInputFile(part: 1 | 2): string | undefined {
   return candidates.map((f) => join(dir, f)).find(hasContent);
 }
 
+/** testCases.txt: inputs separated by blank lines; expectedAnswers.txt: one answer per line, matched by position. */
+function multiCaseTests(): { inputs: string[]; expected: string[] } | undefined {
+  const casesFile = join(dir, 'testCases.txt');
+  if (!hasContent(casesFile)) return undefined;
+  const inputs = readInput(casesFile).split(/\n(?:[ \t]*\n)+/);
+  const answersFile = join(dir, 'expectedAnswers.txt');
+  const expected = existsSync(answersFile) ? readFileSync(answersFile, 'utf8').replace(/\r/g, '').split('\n') : [];
+  return { inputs, expected };
+}
+
+async function runMultiCaseTests(label: string, solution: Solver, { inputs, expected }: { inputs: string[]; expected: string[] }) {
+  let anyFailed = false;
+  for (const [i, input] of inputs.entries()) {
+    const caseLabel = `${label} case ${i + 1}/${inputs.length}`;
+    const start = performance.now();
+    let actual: string;
+    try {
+      actual = String(await solution(input));
+    } catch (e) {
+      anyFailed = true;
+      console.log(`${caseLabel}: ${red('threw an error')}`);
+      console.error(e);
+      continue;
+    }
+    const time = dim(`(${(performance.now() - start).toFixed(2)} ms)`);
+    const want = expected[i]?.trim();
+    if (!want) {
+      console.log(`${caseLabel}: ${actual} ${yellow(`(no expected answer on line ${i + 1} of expectedAnswers.txt)`)} ${time}`);
+    } else if (actual === want) {
+      console.log(`${caseLabel}: ${green('✔ PASS')} ${actual} ${time}`);
+    } else {
+      anyFailed = true;
+      console.log(`${caseLabel}: ${red('✘ FAIL')} expected ${green(want)}, got ${red(actual)} ${time}`);
+    }
+  }
+  return anyFailed;
+}
+
 async function realInputFile(): Promise<string> {
   const file = join(dir, 'input.txt');
   if (!hasContent(file)) {
@@ -104,6 +142,12 @@ for (const part of parts) {
   const { solution, rawInput }: { solution?: Solver; rawInput?: boolean } = await import(pathToFileURL(file).href);
   if (!solution) {
     console.log(`${label}: ${yellow('0' + part + '.ts does not export a `solution` function')}`);
+    continue;
+  }
+
+  const cases = mode === 'test' ? multiCaseTests() : undefined;
+  if (cases) {
+    if (await runMultiCaseTests(label, solution, cases)) failed = true;
     continue;
   }
 
