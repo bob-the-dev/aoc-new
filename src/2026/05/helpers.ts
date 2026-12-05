@@ -61,16 +61,12 @@ export const applyOperation = (inputOption: string, previous: string) => {
     outcome = append(inputOption, previous);
   }
   // console.log(previous || "empty", inputOption, "OUT", outcome);
-  return Math.floor(Number(outcome));
+  return outcome;
 };
 
-export const gateCheck = (
-  inputArray: string[],
-  current: string,
-  previousValue: string,
-) => {
+export const gateCheck = (current: string, previousValue: string) => {
   if (
-    inputArray.length === 0 &&
+    previousValue === "0" &&
     (current === "[bksp]" ||
       current === "[oct]" ||
       current.startsWith("[*") ||
@@ -79,19 +75,9 @@ export const gateCheck = (
     return false;
   }
 
-  if (current.startsWith("[/") && previousValue === "0") {
-    return false;
-  }
-
   if (current.includes("->") && !previousValue.includes(current.charAt(1))) {
     return false;
   }
 
-  if (
-    inputArray[inputArray.length - 1]?.match(/\[0-9\]/) &&
-    current === "[bksp]"
-  ) {
-    return false;
-  }
   return true;
 };
