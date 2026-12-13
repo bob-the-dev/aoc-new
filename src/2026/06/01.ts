@@ -1,4 +1,5 @@
 import { lines } from "../../helpers/index.ts";
+import { isTest } from "../../helpers/checkIsTest.ts";
 
 export const parse = (input: string) => lines(input);
 
@@ -23,6 +24,27 @@ export const solution = (input: string) => {
         .find((p) => p.n === conn && !p.connections.includes(pos.n))
         ?.connections.push(pos.n);
     });
+  });
+
+  //
+
+  const targetId = isTest ? 7 : 2026;
+
+  const getGivenCoordinates = (n: number) => {
+    if (n === 1) {
+      return isTest ? { x: 11, y: 20 } : { x: 47, y: 30 };
+    }
+    if (n === 2) {
+      return isTest ? { x: 10, y: 22 } : { x: 29, y: 59 };
+    }
+    if (n === 3) {
+      return isTest ? { x: 12, y: 20 } : { x: 56, y: 35 };
+    }
+    return undefined;
+  };
+
+  positions = positions.map((p) => {
+    return { ...p, coordinate: getGivenCoordinates(p.n) };
   });
 
   let iterations = 0;
